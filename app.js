@@ -12,7 +12,7 @@ const app = express();
 
 app.disable('x-powered-by');
 app.use(securityHeaders);
-app.use(cors({ origin: env.clientOrigins, credentials: true }));
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(originGuard);
 app.use(express.json({ limit: '50kb' }));
 app.use(cookieParser());
