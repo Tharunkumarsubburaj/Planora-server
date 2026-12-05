@@ -7,7 +7,7 @@ const LIFETIME_SECONDS = 7 * 24 * 60 * 60;
 const baseCookieOptions = {
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: 'lax',
+  sameSite: env.isProduction ? 'none' : 'lax',
   path: '/',
 };
 
