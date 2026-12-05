@@ -12,13 +12,16 @@ const app = express();
 
 app.disable('x-powered-by');
 app.use(securityHeaders);
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+app.use(cors({ origin: env.clientOrigins, credentials: true }));
 app.use(originGuard);
 app.use(express.json({ limit: '50kb' }));
 app.use(cookieParser());
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'API is running.', data: null });
+});
+app.get('/', (req, res) => {
+  res.json({ success: true, message: 'Planora is running.', data: null });
 });
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
